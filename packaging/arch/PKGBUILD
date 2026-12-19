@@ -1,0 +1,23 @@
+pkgname=ds4deck
+pkgver=0.4.0
+pkgrel=1
+pkgdesc="Sony DualShock 4 & DualSense diagnostics, calibration, and profiles (Credits: Andrew Zein / Arnem27)"
+arch=('any')
+license=('MIT')
+depends=('python' 'python-gobject' 'gtk3' 'webkit2gtk-4.1' 'udev')
+source=()
+
+package() {
+  local src="${startdir}/../.."
+  install -dm755 "${pkgdir}/opt/ds4deck" "${pkgdir}/usr/bin" \
+                 "${pkgdir}/usr/share/applications" "${pkgdir}/usr/lib/udev/rules.d"
+  cp -r "${src}/ds4deck" "${src}/frontend" "${src}/main.py" "${pkgdir}/opt/ds4deck/"
+  install -Dm644 "${src}/udev/60-ds4deck.rules" "${pkgdir}/usr/lib/udev/rules.d/60-ds4deck.rules"
+  install -Dm644 "${src}/packaging/99-ds4deck-uinput.rules" "${pkgdir}/usr/lib/udev/rules.d/99-ds4deck-uinput.rules"
+  install -Dm644 "${src}/packaging/ds4deck.desktop" "${pkgdir}/usr/share/applications/ds4deck.desktop"
+  cat << 'WRAP' > "${pkgdir}/usr/bin/ds4deck"
+#!/usr/bin/env bash
+exec python3 /opt/ds4deck/main.py "$@"
+WRAP
+  chmod 0755 "${pkgdir}/usr/bin/ds4deck"
+}

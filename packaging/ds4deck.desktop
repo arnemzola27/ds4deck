@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ds4Deck
+Comment=Sony DualShock 4 & DualSense diagnostics, calibration, and profiles
+Exec=/opt/ds4deck/.venv/bin/python /opt/ds4deck/main.py
+Icon=input-gaming
+Terminal=false
+Categories=Utility;Game;
+StartupNotify=true

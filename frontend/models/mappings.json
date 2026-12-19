@@ -1,0 +1,22 @@
+{
+  "ds4": {
+    "rotation": [0, 0, 0],
+    "scale": 1.0,
+    "pressAxis": "z",
+    "pressSign": -1,
+    "pressDepth": 0.04,
+    "stickTilt": 0.42,
+    "triggerAngle": 0.42,
+    "parts": {}
+  },
+  "dualsense": {
+    "rotation": [0, 0, 0],
+    "scale": 1.0,
+    "pressAxis": "z",
+    "pressSign": -1,
+    "pressDepth": 0.04,
+    "stickTilt": 0.42,
+    "triggerAngle": 0.42,
+    "parts": {}
+  }
+}

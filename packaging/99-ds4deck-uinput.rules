@@ -1,0 +1,2 @@
+# Optional virtual controller output permission for active desktop session
+KERNEL=="uinput", MODE="0660", TAG+="uaccess"

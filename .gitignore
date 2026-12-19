@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+packaging/build/
+packaging/dist/
+dist/
+build/
+*.deb
+*.tar.gz
