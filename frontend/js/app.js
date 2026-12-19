@@ -353,26 +353,35 @@
     }
 
     if (view === "calibrate") {
+      const isUsb = (activeCtrl.transport || "").toUpperCase() === "USB";
       root.innerHTML = `
         <div class="view-header">
           <h1>USB-Only Stick Calibration (NVS)</h1>
-          <p>${isPS5 ? "DualSense calibration reads feature report 0x05; NVS write workflow is kept strictly USB-only with backups." : "DualShock 4 calibration writes are locked behind 4 safety guards so changes always start in RAM with a verified rollback dump."}</p>
+          <p>${isPS5 ? "DualSense calibration reads feature report 0x05; NVS flash writes are disabled for hardware safety." : "DualShock 4 calibration writes are locked behind 4 safety guards; hardware flash writes remain disabled in favor of safe read-only backups and software centering."}</p>
         </div>
         <div class="card">
           <h2>Hardware Write Safety Gate</h2>
           <div class="guard-list">
-            <div class="guard-item"><span>1. Transport is USB (not Bluetooth)</span><span class="badge badge-ok" id="g-usb">USB OK</span></div>
+            <div class="guard-item"><span>1. Transport is USB (not Bluetooth)</span><span class="badge ${isUsb ? "badge-ok" : "badge-warn"}" id="g-usb">${isUsb ? "USB OK" : "Bluetooth (Read-Only)"}</span></div>
             <div class="guard-item"><span>2. Genuine board signature (${activeCtrl.probeReport} response)</span><span class="badge badge-ok" id="g-gen">Verified</span></div>
-            <div class="guard-item"><span>3. Fresh flash / NVS backup saved</span><span class="badge badge-warn">Pending backend</span></div>
-            <div class="guard-item"><span>4. RAM-only calibration preview tested</span><span class="badge badge-warn">Pending backend</span></div>
+            <div class="guard-item"><span>3. Fresh flash / NVS backup saved</span><span class="badge badge-warn" id="g-bak">Checking...</span></div>
+            <div class="guard-item"><span>4. Software / RAM calibration profile</span><span class="badge badge-ok" id="g-ram">Software Safe Mode</span></div>
           </div>
           <div class="mode-row mt-16">
-            <button class="btn-primary" disabled>Backup Calibration Data</button>
-            <button class="btn-ghost" disabled>Run RAM Calibration</button>
-            <button class="btn-ghost" disabled>Commit Permanently</button>
+            <button class="btn-primary" id="g-btn-bak">Backup Calibration Data</button>
+            <button class="btn-ghost" id="g-btn-ram">Apply Software Calibration</button>
+            <button class="btn-ghost" disabled title="Hardware NVS flash writes are disabled for safety">Commit Permanently (Locked)</button>
           </div>
         </div>
       `;
+      document.getElementById("g-btn-bak").onclick = () => {
+        const p3Bak = document.getElementById("p3-bak-btn");
+        if (p3Bak) p3Bak.click();
+      };
+      document.getElementById("g-btn-ram").onclick = () => {
+        const p3Save = document.getElementById("p3-cal-save");
+        if (p3Save) p3Save.click();
+      };
       return;
     }
 

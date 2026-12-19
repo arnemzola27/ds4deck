@@ -120,6 +120,26 @@
     const sw = await call("get_sw_calibration", mac);
     const cal = (sw && sw.calibration) || { centerOffset: { lx: 0, ly: 0, rx: 0, ry: 0 }, innerDeadzone: { l: 0.04, r: 0.04 }, outerDeadzone: { l: 0.98, r: 0.98 } };
     const backups = (await call("list_calibration_backups", mac)) || [];
+    const syncGateBadges = (bakList, swCfg) => {
+      const gBak = document.getElementById("g-bak");
+      if (gBak) {
+        if (bakList && bakList.length > 0) {
+          gBak.className = "badge badge-ok";
+          gBak.textContent = `Saved (${bakList.length})`;
+        } else {
+          gBak.className = "badge badge-warn";
+          gBak.textContent = "Backup Recommended";
+        }
+      }
+      const gRam = document.getElementById("g-ram");
+      if (gRam && swCfg && swCfg.centerOffset) {
+        const co = swCfg.centerOffset;
+        const hasOffset = co.lx || co.ly || co.rx || co.ry;
+        gRam.className = "badge badge-ok";
+        gRam.textContent = hasOffset ? "Active (Custom Offset)" : "Active (Software Safe Mode)";
+      }
+    };
+    syncGateBadges(backups, cal);
     el.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <strong style="font-size:15px">Stick Calibration &amp; Read-Only Hardware Backup</strong>
@@ -142,6 +162,10 @@
     el.querySelector("#p3-bak-btn").onclick = async () => {
       const r = await call("backup_calibration", activeMac());
       msg.textContent = r && r.ok ? `Backup saved: ${r.path}` : `Error: ${(r && r.error) || "failed"}`;
+      if (r && r.ok) {
+        const updated = (await call("list_calibration_backups", activeMac())) || [];
+        syncGateBadges(updated, cal);
+      }
     };
     el.querySelector("#p3-cal-save").onclick = async () => {
       const cfg = {

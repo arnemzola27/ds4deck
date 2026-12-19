@@ -7,3 +7,4 @@ dist/
 build/
 *.deb
 *.tar.gz
+DEBUG_REPORT.txt
