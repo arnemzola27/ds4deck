@@ -6,11 +6,6 @@ A lightweight, cross-platform controller diagnostics and management utility for 
 
 ---
 
-## Screenshots
-
-![Live Controller Tester](docs/dashboard.png)
-![Health and Drift Diagnostics](docs/health-drift.png)
-
 ## Features
 
 - **Real-Time 3D & 2D Controller Visualizer**: Interactive Three.js 3D model and SVG telemetry view showing live button states, analog stick axes, triggers, touchpad input, and gyroscope/accelerometer motion data.
